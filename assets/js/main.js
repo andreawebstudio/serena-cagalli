@@ -18,6 +18,30 @@
   window.addEventListener('scroll', onHeaderScroll, { passive: true });
   onHeaderScroll();
 
+  /* ---------- Link interni: scorrimento preciso sotto l'header ---------- */
+  function headerOffset() { return Math.round(header.getBoundingClientRect().height); }
+  function syncScrollPadding() { document.documentElement.style.scrollPaddingTop = headerOffset() + 'px'; }
+  syncScrollPadding();
+  window.addEventListener('resize', syncScrollPadding);
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var id = link.getAttribute('href').slice(1);
+    if (id === 'main') return; // "Vai al contenuto": comportamento standard
+    var y = 0;
+    if (id && id !== 'top') {
+      var target = document.getElementById(id);
+      if (!target) return;
+      // +1px: la sezione finisce appena sotto il bordo dell'header, senza lasciare righe della sezione precedente
+      y = Math.ceil(target.getBoundingClientRect().top + window.scrollY - header.getBoundingClientRect().height) + 1;
+    }
+    e.preventDefault();
+    window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+    history.pushState(null, '', id && id !== 'top' ? '#' + id : location.pathname + location.search);
+  });
+
   /* ---------- Menu burger (solo mobile) ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.getElementById('mobile-nav');

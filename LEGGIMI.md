@@ -7,7 +7,9 @@ One-page statica (HTML + CSS + JS, nessuna libreria) pubblicata su Vercel. Font 
 - `assets/css/style.css` — stile. Sfondi sezione alternati `#FFFFFF` / `#ADC1B5` / `#FFCFCF`, accenti e CTA `#003551`
 - `assets/js/main.js` — menu mobile, FAQ, animazioni, validazione e invio form
 - `api/contatti.js` — funzione serverless Vercel che riceve il form e invia l'email tramite Resend
-- `privacy.html` — bozza Privacy + Cookie Policy con campi `[da completare]`
+- `privacy.html` — Privacy Policy (GDPR art. 13), campi evidenziati in giallo da completare
+- `cookie-policy.html` — Cookie Policy (Linee guida Garante 10/06/2021)
+- `assets/js/cookie-consent.js` — banner cookie Accetta/Rifiuta (scelta salvata 6 mesi, riapribile da "Preferenze cookie" nel footer). Eventuali script di terze parti futuri vanno caricati con `CookieConsent.onAccept(fn)`
 
 ## Attivare il form (obbligatorio)
 Su Vercel → Project → Settings → Environment Variables aggiungere:
