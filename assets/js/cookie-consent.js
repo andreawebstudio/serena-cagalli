@@ -4,8 +4,8 @@
  * - La scelta viene salvata nel browser (localStorage) per 6 mesi, poi viene richiesta di nuovo.
  * - Il link "Preferenze cookie" nel footer (attributo data-cookie-settings) riapre il banner.
  *
- * Oggi il sito non usa cookie di terze parti. Se in futuro si aggiungono strumenti che li usano
- * (statistiche, video o post incorporati dai social), vanno attivati solo dopo il consenso:
+ * La mappa di Google Maps in "Dove ricevo" è incorporata direttamente nella pagina (scelta del cliente).
+ * Eventuali strumenti futuri (statistiche, video o post dai social) possono essere attivati solo dopo il consenso:
  *
  *   window.CookieConsent.onAccept(function () { ...carica lo script... });
  */
@@ -37,6 +37,13 @@
     }
   }
 
+  function choose(choice) {
+    save(choice);
+    hide();
+    if (choice === 'accepted') runAccepted();
+    document.dispatchEvent(new CustomEvent('cookieconsent', { detail: { choice: choice } }));
+  }
+
   function build() {
     banner = document.createElement('section');
     banner.className = 'cookie-banner';
@@ -48,7 +55,7 @@
       '<button class="cookie-close" type="button" data-choice="rejected" aria-label="Chiudi e rifiuta i cookie non necessari">&times;</button>' +
       '<p class="cookie-title" id="cookie-title">Rispetto la tua privacy</p>' +
       '<p class="cookie-text" id="cookie-text">Questo sito usa solo cookie tecnici, necessari al suo funzionamento. ' +
-      'Eventuali cookie di terze parti, ad esempio per contenuti incorporati dai social, verrebbero attivati solo cliccando «Accetta». ' +
+      'La mappa di Google Maps nella sezione «Dove ricevo» è un servizio esterno e Google può usare cookie propri. ' +
       'Puoi cambiare idea quando vuoi dal link «Preferenze cookie» in fondo alla pagina. ' +
       'Maggiori informazioni nella <a href="cookie-policy.html">Cookie Policy</a>.</p>' +
       '<div class="cookie-actions">' +
@@ -59,12 +66,7 @@
 
     banner.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-choice]');
-      if (!btn) return;
-      var choice = btn.getAttribute('data-choice');
-      save(choice);
-      hide();
-      if (choice === 'accepted') runAccepted();
-      document.dispatchEvent(new CustomEvent('cookieconsent', { detail: { choice: choice } }));
+      if (btn) choose(btn.getAttribute('data-choice'));
     });
     banner.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') banner.querySelector('.cookie-close').click();
@@ -91,6 +93,7 @@
   window.CookieConsent = {
     choice: read,
     open: function () { show(true); },
+    accept: function () { choose('accepted'); },
     onAccept: function (fn) {
       if (read() === 'accepted') fn(); else acceptCallbacks.push(fn);
     }

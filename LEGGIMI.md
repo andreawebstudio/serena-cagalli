@@ -21,7 +21,7 @@ Poi rifare il deploy. Finché non sono impostate, il sito dice chiaramente che l
 
 ## Da completare
 1. **Privacy policy**: titolare, contatti, tempi di conservazione; far verificare il testo.
-2. **Indirizzo** nella sezione "Dove ricevo" (ora "In arrivo").
+2. **Mappa Google** in "Dove ricevo": iframe diretto in `index.html`, visibile subito (scelta del cliente).
 3. **Spotify**: link ufficiale del podcast nel footer (segnaposto nei commenti HTML).
 4. **Dati fiscali** nel footer e **dominio** (`canonical`/`og:url` nell'head).
 5. **Logo**: se esiste il file originale, sostituire la firma tipografica in `.brand`.
