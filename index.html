@@ -32,7 +32,7 @@
     "name": "Serena Cagalli",
     "jobTitle": "Insegnante di Yoga posturale, Acroyoga e Ginnastica dolce",
     "knowsAbout": ["Yoga posturale", "Acroyoga", "Ginnastica dolce", "Movimento consapevole"],
-    "sameAs": ["https://www.instagram.com/acronoi/", "https://www.tiktok.com/@serenacagalli", "https://t.me/ilcorposa"]
+    "sameAs": ["https://www.instagram.com/ilcorposa/", "https://www.instagram.com/acronoi/", "https://www.tiktok.com/@serenacagalli", "https://t.me/ilcorposa"]
   }
   </script>
 </head>
@@ -58,6 +58,14 @@
       <rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/>
       <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/>
       <circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-video" viewBox="0 0 24 24">
+      <rect x="2.75" y="5.75" width="13.5" height="12.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M16.25 10.2 21.25 7.4v9.2l-5-2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M8 9.4v5.2l4.2-2.6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/>
     </symbol>
     <symbol id="icon-telegram" viewBox="0 0 24 24">
       <path fill="currentColor" d="M21.94 3.32a1.1 1.1 0 0 0-1.13-.18L2.73 10.18c-.98.38-.95 1.78.05 2.1l4.42 1.42 1.68 5.37c.24.77 1.21 1.01 1.79.44l2.45-2.39 4.63 3.4c.63.46 1.53.12 1.7-.64l3-15.31a1.1 1.1 0 0 0-.51-1.05ZM9.6 14.6l-.55 3.37-1.2-3.84 9.98-6.5L9.6 14.6Z"/>
@@ -149,10 +157,11 @@
             <p>È un’attenzione che porto in ogni lezione. Mentre impari una figura, <strong>mi interessa sapere come la senti tu</strong>. A volte basta spostare una mano o concedersi un respiro in più perché <strong>un passaggio che sembrava difficile diventi possibile</strong>.</p>
             <p>Da questa idea nasce anche <strong>Il Corpo Sa</strong>, il mio podcast dedicato al movimento e a quello che possiamo scoprire quando ci fermiamo ad <strong>ascoltare il corpo</strong>.</p>
           </div>
-          <p class="podcast-badge reveal">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4Zm-7 8a7 7 0 0 0 14 0M12 18v3"/></svg>
-            <span>Podcast <strong>Il Corpo Sa</strong> · Ascolta · Medita · Libera</span>
-          </p>
+          <a class="podcast-badge reveal" href="https://www.instagram.com/ilcorposa/" target="_blank" rel="noopener">
+            <span class="podcast-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-video"/></svg></span>
+            <span><strong>Il Corpo Sa</strong> · Guarda i video su Instagram</span>
+            <span class="visually-hidden"> (si apre in una nuova scheda)</span>
+          </a>
         </div>
       </div>
     </section>
@@ -185,11 +194,15 @@
         <div class="orbit">
           <div class="orbit-core reveal" aria-hidden="true">
             <svg class="orbit-rings" viewBox="0 0 400 400">
-              <circle cx="200" cy="200" r="196" />
-              <circle cx="200" cy="200" r="150" />
-              <circle class="orbit-dot" cx="200" cy="4" r="6" />
+              <circle class="orbit-track" cx="200" cy="200" r="190" />
+              <circle class="orbit-inner" cx="200" cy="200" r="152" />
+              <circle class="orbit-node" cx="65.6" cy="65.6" r="4.5" />
+              <circle class="orbit-node" cx="334.4" cy="65.6" r="4.5" />
+              <circle class="orbit-node" cx="65.6" cy="334.4" r="4.5" />
+              <circle class="orbit-node" cx="334.4" cy="334.4" r="4.5" />
             </svg>
-            <svg class="orbit-leaf"><use href="#leaf-branch"/></svg>
+            <span class="orbit-comet"></span>
+            <span class="orbit-breath"></span>
             <p class="orbit-quote">Il corpo sa.<br><em>Impara ad ascoltarlo.</em></p>
           </div>
 
@@ -327,6 +340,18 @@
         <div class="map reveal">
           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1200!2d11.3191948!3d45.1964312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477f136390b510cd%3A0xc36ba88121717473!2sTeepee%20-%20Discipline%20di%20Benessere!5e0!3m2!1sit!2sit!4v1765238400000" title="Mappa: Teepee – Discipline di Benessere, Via Benedetto da Porto 1, Legnago (VR)" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
+
+        <!-- Acronoi: corsi nella stessa sede -->
+        <aside class="acronoi reveal" aria-labelledby="acronoi-title">
+          <div class="acronoi-text">
+            <p class="eyebrow">Nella stessa sede</p>
+            <h3 id="acronoi-title">Acronoi</h3>
+            <p>Con Andrea Bigini proponiamo corsi di <strong>acroyoga</strong> e <strong>ginnastica dolce</strong> per tutte le età, qui al Teepee di Legnago.</p>
+          </div>
+          <a class="social-btn" href="https://www.instagram.com/acronoi/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"/></svg>
+            <span>@acronoi su Instagram</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a>
+        </aside>
       </div>
     </section>
 
@@ -401,37 +426,51 @@
           <h2 id="contatti-title">Il tuo percorso può iniziare da qui.</h2>
         </header>
 
+        <div class="whatsapp-cta reveal">
+          <p>Preferisci un messaggio veloce?</p>
+          <a class="btn btn-primary btn-whatsapp" href="https://wa.me/393928898925" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+            <span>Scrivimi su WhatsApp</span><span class="visually-hidden"> (si apre in una nuova scheda)</span>
+          </a>
+          <p class="whatsapp-or">oppure compila il modulo</p>
+        </div>
+
         <form class="contact-form reveal" id="contact-form" action="/api/contatti" method="post" novalidate>
           <div class="form-row">
             <div class="field">
               <label for="f-nome">Nome <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="f-nome-err">
+              <input id="f-nome" name="nome" type="text" autocomplete="given-name" required maxlength="80" aria-describedby="f-nome-err">
               <p class="field-error" id="f-nome-err" aria-live="polite"></p>
             </div>
+            <div class="field">
+              <label for="f-cognome">Cognome <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-cognome" name="cognome" type="text" autocomplete="family-name" required maxlength="80" aria-describedby="f-cognome-err">
+              <p class="field-error" id="f-cognome-err" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="form-row">
             <div class="field">
               <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
               <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="f-email-err">
               <p class="field-error" id="f-email-err" aria-live="polite"></p>
             </div>
-          </div>
-          <div class="form-row">
             <div class="field">
               <label for="f-telefono">Telefono <span class="optional">(facoltativo)</span></label>
               <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" aria-describedby="f-telefono-err">
               <p class="field-error" id="f-telefono-err" aria-live="polite"></p>
             </div>
-            <div class="field">
-              <label for="f-attivita">Attività di interesse <span class="req" aria-hidden="true">*</span></label>
-              <select id="f-attivita" name="attivita" required aria-describedby="f-attivita-err">
-                <option value="">Seleziona un'attività</option>
-                <option>Acroyoga</option>
-                <option>Ginnastica dolce</option>
-                <option>Yoga posturale</option>
-                <option>Movimento e pavimento pelvico</option>
-                <option>Non lo so ancora, vorrei un consiglio</option>
-              </select>
-              <p class="field-error" id="f-attivita-err" aria-live="polite"></p>
-            </div>
+          </div>
+          <div class="field">
+            <label for="f-attivita">Attività di interesse <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-attivita" name="attivita" required aria-describedby="f-attivita-err">
+              <option value="">Seleziona un'attività</option>
+              <option>Acroyoga</option>
+              <option>Ginnastica dolce</option>
+              <option>Yoga posturale</option>
+              <option>Movimento e pavimento pelvico</option>
+              <option>Non lo so ancora, vorrei un consiglio</option>
+            </select>
+            <p class="field-error" id="f-attivita-err" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="f-messaggio">Messaggio <span class="req" aria-hidden="true">*</span></label>
@@ -457,20 +496,6 @@
           <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
         </form>
 
-        <div class="contact-social reveal">
-          <p>Puoi anche seguirmi o scrivermi qui</p>
-          <ul>
-            <li><a class="social-btn" href="https://www.instagram.com/acronoi/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"/></svg>
-              <span>Instagram</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>
-            <li><a class="social-btn" href="https://www.tiktok.com/@serenacagalli" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-tiktok"/></svg>
-              <span>TikTok</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>
-            <li><a class="social-btn" href="https://t.me/ilcorposa" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-telegram"/></svg>
-              <span>Telegram</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>
-          </ul>
-        </div>
       </div>
     </section>
   </main>
@@ -497,7 +522,7 @@
       <div class="footer-social">
         <p class="footer-label">Seguimi</p>
         <ul>
-          <li><a class="social-link" href="https://www.instagram.com/acronoi/" target="_blank" rel="noopener">
+          <li><a class="social-link" href="https://www.instagram.com/ilcorposa/" target="_blank" rel="noopener">
             <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-instagram"/></svg></span>
             <span>Instagram</span><span class="visually-hidden"> (si apre in una nuova scheda)</span></a></li>
           <li><a class="social-link" href="https://www.tiktok.com/@serenacagalli" target="_blank" rel="noopener">

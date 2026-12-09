@@ -56,6 +56,7 @@ module.exports = async function handler(req, res) {
   if (recent.length >= MAX_PER_HOUR) return send(res, 429, { ok: false, error: 'rate_limit' });
 
   const nome = clean(body.nome, 80);
+  const cognome = clean(body.cognome, 80);
   const email = clean(body.email, 120);
   const telefono = clean(body.telefono, 30);
   const attivita = clean(body.attivita, 80);
@@ -64,6 +65,7 @@ module.exports = async function handler(req, res) {
 
   const valid =
     nome.length >= 2 && !nome.includes('\n') &&
+    cognome.length >= 2 && !cognome.includes('\n') &&
     /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) &&
     (telefono === '' || /^[+()0-9\s.\-]{6,30}$/.test(telefono)) &&
     ALLOWED.includes(attivita) &&
@@ -75,6 +77,7 @@ module.exports = async function handler(req, res) {
   const text =
     'Nuova richiesta dal sito\n\n' +
     `Nome: ${nome}\n` +
+    `Cognome: ${cognome}\n` +
     `Email: ${email}\n` +
     `Telefono: ${telefono || '—'}\n` +
     `Attività di interesse: ${attivita}\n\n` +

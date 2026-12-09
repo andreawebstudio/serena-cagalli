@@ -174,6 +174,11 @@
       if (v.trim().length < 2) return 'Il nome sembra troppo corto.';
       return '';
     },
+    cognome: function (v) {
+      if (!v.trim()) return 'Inserisci il tuo cognome.';
+      if (v.trim().length < 2) return 'Il cognome sembra troppo corto.';
+      return '';
+    },
     email: function (v) {
       if (!v.trim()) return 'Inserisci il tuo indirizzo email.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Controlla l\'indirizzo email: sembra non essere valido.';
