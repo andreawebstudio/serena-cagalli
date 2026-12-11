@@ -1129,15 +1129,16 @@ h3 {
   .form-row { grid-template-columns: 1fr; }
   .hero-leaf { opacity: .3; right: -10px; bottom: 1rem; }
   .acc-panel { padding-right: 1.5rem; }
-  .footer-inner { grid-template-columns: 1fr; text-align: center; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .footer-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem 1.5rem; }
-  .footer-social ul { justify-items: center; grid-auto-flow: column; justify-content: center; gap: 2rem; }
+  .footer-social ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.75rem; }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
 
 @media (max-width: 480px) {
   .eyebrow { font-size: .88rem; gap: .6rem; }
   .eyebrow::before, .eyebrow::after { width: 18px; }
+  .hero .eyebrow::before, .hero .eyebrow::after { display: none; }
   .btn-row { flex-direction: column; align-items: stretch; }
   .btn-row .btn, .section-cta .btn { width: 100%; }
   .journey-step { grid-template-columns: 64px minmax(0, 1fr); column-gap: 1.1rem; }
